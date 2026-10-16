@@ -76,10 +76,13 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const handleInstallPWA = () => {
-    // Descarga directa del instalador / ejecutable .exe empaquetado
+    // Descarga directa del instalador / ejecutable .exe desde GitHub Releases oficial
+    const downloadUrl = 'https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe';
     const a = document.createElement('a');
-    a.href = '/RiteIt-Docs.exe';
+    a.href = downloadUrl;
     a.download = 'RiteIt-Docs.exe';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

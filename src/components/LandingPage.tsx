@@ -100,8 +100,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </button>
 
           <a
-            href="/RiteIt-Docs.exe"
+            href="https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe"
             download="RiteIt-Docs.exe"
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full sm:w-auto flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-sm transition-all active:scale-95"
           >
             <HardDriveDownload className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
@@ -219,7 +221,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             Abrir Editor ({docsCount} documentos)
           </button>
           <span>•</span>
-          <a href="/RiteIt-Docs.exe" download="RiteIt-Docs.exe" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <a
+            href="https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe"
+            download="RiteIt-Docs.exe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+          >
             Descargar .EXE
           </a>
         </div>
