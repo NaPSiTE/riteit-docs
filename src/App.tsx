@@ -448,9 +448,9 @@ export const App: React.FC = () => {
       )}
 
       {/* Document Work Area: Centered Google Docs styled Page */}
-      <main className="flex-1 flex justify-center py-6 sm:py-8 px-2 sm:px-6">
+      <main className="flex-1 flex justify-center py-2 sm:py-6 md:py-8 px-1 sm:px-4 md:px-6">
         <div
-          className="page-container relative w-full max-w-[850px] min-h-[1100px] bg-white dark:bg-[#141b2b] rounded-xl shadow-page dark:shadow-page-dark border border-slate-200/70 dark:border-slate-800/80 px-8 sm:px-14 md:px-16 py-12 sm:py-16 transition-all duration-200 focus-within:ring-2 focus-within:ring-indigo-500/10"
+          className="page-container relative w-full max-w-[850px] min-h-[85vh] sm:min-h-[1100px] bg-white dark:bg-[#141b2b] rounded-lg sm:rounded-xl shadow-page dark:shadow-page-dark border border-slate-200/70 dark:border-slate-800/80 px-4 sm:px-10 md:px-14 py-6 sm:py-12 md:py-16 transition-all duration-200 focus-within:ring-2 focus-within:ring-indigo-500/10 overflow-x-auto"
         >
           <SmoothCursor editor={editor} />
           <EditorContent editor={editor} />

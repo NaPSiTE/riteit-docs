@@ -34,10 +34,19 @@
   }
 }
 
+/* Utility to hide scrollbars on horizontal toolbars while keeping them scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -56,12 +65,18 @@
 /* Tiptap Page & Typography Styling */
 .ProseMirror {
   outline: none;
-  min-height: 1000px;
+  min-height: 700px;
   font-family: inherit;
   font-size: 15px;
   line-height: 1.65;
   color: #1e293b;
   caret-color: transparent !important; /* Hide rigid native caret in favor of SmoothCursor */
+}
+
+@media (min-width: 640px) {
+  .ProseMirror {
+    min-height: 1000px;
+  }
 }
 
 /* Transiciones ultra suaves en todos los elementos del editor al aplicar o remover formato */

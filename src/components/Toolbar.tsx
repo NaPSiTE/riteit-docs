@@ -154,9 +154,9 @@ export const Toolbar: React.FC<ToolbarProps> = ({ editor, onOpenAI }) => {
   };
 
   return (
-    <div className="flex items-center flex-wrap gap-1 px-3 py-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-all select-none shadow-sm">
+    <div className="w-full overflow-x-auto no-scrollbar flex items-center gap-1 px-2 sm:px-3 py-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-all select-none shadow-xs whitespace-nowrap min-w-0">
       {/* Deshacer / Rehacer */}
-      <div className="flex items-center space-x-0.5 pr-1.5 border-r border-slate-200 dark:border-slate-800">
+      <div className="flex items-center space-x-0.5 pr-1.5 border-r border-slate-200 dark:border-slate-800 flex-shrink-0">
         <button
           type="button"
           onClick={() => editor.chain().focus().undo().run()}

@@ -118,22 +118,22 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="h-[58px] bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800/80 px-3 flex items-center justify-between select-none relative z-40 transition-colors">
+    <header className="min-h-[54px] sm:h-[58px] bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800/80 px-2 sm:px-3 flex items-center justify-between select-none relative z-40 transition-colors gap-1 sm:gap-2">
       {/* Left: Hamburger + Back Button + Logo + Title + Menu Bar */}
-      <div className="flex items-center space-x-1.5 sm:space-x-2 min-w-0">
+      <div className="flex items-center space-x-1 sm:space-x-2 min-w-0 flex-1">
         <button
           onClick={onGoHome}
           title="Volver a la página principal"
-          className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all group active:scale-95 cursor-pointer shadow-2xs"
+          className="flex items-center space-x-1 px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all group active:scale-95 cursor-pointer shadow-2xs flex-shrink-0"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform text-indigo-600 dark:text-indigo-400" />
-          <span>Volver</span>
+          <span className="hidden md:inline">Volver</span>
         </button>
 
         <button
           onClick={onOpenSidebar}
           title="Ver todos los documentos"
-          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors flex-shrink-0"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -143,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={onGoLanding || onGoHome}
           title="Ir a la página de bienvenida (Landing Page)"
           data-testid="logo-landing-button"
-          className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm flex-shrink-0 border border-slate-200/60 dark:border-slate-800 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-xs flex-shrink-0 border border-slate-200/60 dark:border-slate-800 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
         >
           <img
             src={RITEIT_LOGO}
@@ -153,21 +153,21 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         {/* Title & Google Docs Extended Menus */}
-        <div className="flex flex-col justify-center min-w-0">
-          <div className="flex items-center space-x-2">
+        <div className="flex flex-col justify-center min-w-0 flex-1 max-w-full">
+          <div className="flex items-center space-x-1.5 min-w-0">
             <input
               type="text"
               value={title}
               onChange={(e) => onTitleChange(e.target.value)}
               placeholder="Documento sin título"
-              className="text-sm font-semibold bg-transparent hover:bg-slate-100/70 dark:hover:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 border border-transparent focus:border-indigo-400 dark:focus:border-indigo-500 rounded px-1.5 py-0.5 text-slate-800 dark:text-slate-100 outline-none max-w-[260px] md:max-w-md truncate transition-colors"
+              className="text-xs sm:text-sm font-semibold bg-transparent hover:bg-slate-100/70 dark:hover:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 border border-transparent focus:border-indigo-400 dark:focus:border-indigo-500 rounded px-1.5 py-0.5 text-slate-800 dark:text-slate-100 outline-none w-full max-w-[140px] xs:max-w-[200px] sm:max-w-xs md:max-w-md truncate transition-colors"
             />
             {isSaving ? (
-              <span className="text-[11px] text-amber-500 dark:text-amber-400 flex items-center space-x-1 animate-pulse">
-                <span>Guardando...</span>
+              <span className="text-[10px] sm:text-[11px] text-amber-500 dark:text-amber-400 flex items-center space-x-1 animate-pulse flex-shrink-0">
+                <span className="hidden xs:inline">Guardando...</span>
               </span>
             ) : (
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center space-x-1">
+              <span className="text-[10px] sm:text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center space-x-1 flex-shrink-0">
                 <Check className="w-3 h-3" />
                 <span className="hidden sm:inline">En disco</span>
               </span>
@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Menus Google Docs Extended: Archivo, Editar, Ver, Formato, Insertar, Plugins, Herramientas */}
-          <div ref={menuContainerRef} className="flex items-center space-x-0.5 text-xs text-slate-600 dark:text-slate-400">
+          <div ref={menuContainerRef} className="hidden sm:flex items-center space-x-0.5 text-xs text-slate-600 dark:text-slate-400 overflow-x-auto no-scrollbar">
             {/* 1. MENÚ ARCHIVO */}
             <div className="relative">
               <button
@@ -560,16 +560,16 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Right Actions: Plugins Store shortcut, Offline indicator, Theme toggle, Install App, Print */}
-      <div className="flex items-center space-x-1.5 flex-shrink-0">
+      <div className="flex items-center space-x-1 sm:space-x-1.5 flex-shrink-0">
         {/* Botón Asistente IA Offline */}
         {onOpenAI && (
           <button
             onClick={onOpenAI}
             title="Abrir Asistente IA (100% Offline: Resumir, Detallar, Resaltar)"
-            className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-linear-to-r from-indigo-500/10 to-purple-500/10 hover:from-indigo-500/20 hover:to-purple-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold border border-indigo-200/80 dark:border-indigo-800/60 transition-all active:scale-95"
+            className="flex items-center space-x-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-linear-to-r from-indigo-500/10 to-purple-500/10 hover:from-indigo-500/20 hover:to-purple-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold border border-indigo-200/80 dark:border-indigo-800/60 transition-all active:scale-95"
           >
             <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-            <span className="hidden sm:inline">Asistente IA</span>
+            <span className="hidden lg:inline">Asistente IA</span>
           </button>
         )}
 
@@ -577,16 +577,16 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onOpenPlugins}
           title="Abrir Tienda de Plugins"
-          className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 text-xs font-semibold border border-indigo-200/60 dark:border-indigo-800/50 transition-all active:scale-95"
+          className="hidden sm:flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 text-xs font-semibold border border-indigo-200/60 dark:border-indigo-800/50 transition-all active:scale-95"
         >
           <Puzzle className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Plugins</span>
+          <span className="hidden md:inline">Plugins</span>
         </button>
 
         {/* Offline Badge */}
-        <div className="hidden md:flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-xs font-medium border border-emerald-200/60 dark:border-emerald-800/40">
+        <div className="hidden xl:flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-xs font-medium border border-emerald-200/60 dark:border-emerald-800/40">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Offline Ready</span>
+          <span>Offline</span>
         </div>
 
         {/* Menú de Descargas: Versión Portable vs Ejecutable */}
@@ -594,10 +594,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => setIsDownloadMenuOpen(!isDownloadMenuOpen)}
             title="Opciones de descarga para Windows"
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer"
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer"
           >
             <HardDriveDownload className="w-3.5 h-3.5" />
-            <span>Descargar</span>
+            <span className="hidden xs:inline">Descargar</span>
             <ChevronDown className="w-3 h-3 opacity-80" />
           </button>
 

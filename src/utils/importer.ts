@@ -25,16 +25,54 @@ export class DocumentImporter {
         const { buffer: unlockedBuffer, wasLocked } = await this.unlockDocxProtection(arrayBuffer);
 
         try {
-          const { value: html } = await mammoth.convertToHtml({ arrayBuffer: unlockedBuffer });
+          // Mapeo exhaustivo de estilos de Word a HTML estándar (strong, em, u, s, tables, etc.)
+          const styleMap = [
+            "p[style-name='Heading 1'] => h1:fresh",
+            "p[style-name='Heading 2'] => h2:fresh",
+            "p[style-name='Heading 3'] => h3:fresh",
+            "p[style-name='Heading 4'] => h4:fresh",
+            "p[style-name='Title'] => h1:fresh",
+            "p[style-name='Subtitle'] => h2:fresh",
+            "r[style-name='Strong'] => strong",
+            "r[style-name='Emphasis'] => em",
+            "u => u",
+            "strike => s"
+          ];
+
+          const mammothLib = mammoth as any;
+          const { value: html } = await mammoth.convertToHtml(
+            { arrayBuffer: unlockedBuffer },
+            {
+              styleMap,
+              convertImage: mammothLib.images?.imgElement
+                ? mammothLib.images.imgElement(async (image: any) => {
+                    const buffer = await image.read('base64');
+                    const contentType = image.contentType || 'image/png';
+                    return {
+                      src: `data:${contentType};base64,${buffer}`
+                    };
+                  })
+                : undefined
+            }
+          );
+
           if (html && html.trim().length > 0) {
+            // Asegurar que las etiquetas <b> y <i> de Word sean preservadas como <strong> y <em> para TipTap
+            let normalizedHtml = html
+              .replace(/<b>/gi, '<strong>')
+              .replace(/<\/b>/gi, '</strong>')
+              .replace(/<i>/gi, '<em>')
+              .replace(/<\/i>/gi, '</em>');
+
             return {
               title: rawTitle,
-              content: html,
+              content: normalizedHtml,
               format: 'docx',
               unlocked: wasLocked,
             };
           }
-        } catch {
+        } catch (docxErr) {
+          console.warn('Mammoth conversion fallback:', docxErr);
           // Si mammoth falla por codificación compleja o cifrado XML interno, extraer directamente de word/document.xml
           const extractedHtml = await this.extractDocxXmlDirectly(unlockedBuffer);
           if (extractedHtml) {
