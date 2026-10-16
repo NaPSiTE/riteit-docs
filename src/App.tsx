@@ -17,6 +17,7 @@ import TaskList from '@tiptap/extension-task-list';
 import TaskItem from '@tiptap/extension-task-item';
 import Subscript from '@tiptap/extension-subscript';
 import Superscript from '@tiptap/extension-superscript';
+import './index.css';
 
 import { Header } from './components/Header';
 import { Toolbar } from './components/Toolbar';
