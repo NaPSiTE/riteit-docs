@@ -1,10 +1,10 @@
-import React from 'react';
 import {
   ArrowRight, Download, WifiOff,
   Sparkles, Laptop, Layers,
   ChevronRight, Moon, Sun, HardDriveDownload,
   PenTool
 } from 'lucide-react';
+import { RITEIT_LOGO } from '../assets/logo';
 
 interface LandingPageProps {
   onEnterEditor: () => void;
@@ -27,7 +27,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-xl overflow-hidden bg-white shadow-sm flex items-center justify-center border border-slate-200/80 dark:border-slate-800">
-            <img src="/riteit-logo.png" alt="RiteIt Logo" className="w-full h-full object-contain p-0.5" />
+            <img src={RITEIT_LOGO} alt="RiteIt Logo" className="w-full h-full object-contain p-0.5" />
           </div>
           <div>
             <div className="flex items-center space-x-1.5">
@@ -144,7 +144,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center space-x-3">
               <div className="w-7 h-7 rounded-lg overflow-hidden bg-white shadow-xs flex items-center justify-center border border-slate-200 dark:border-slate-700">
-                <img src="/riteit-logo.png" alt="RiteIt Logo" className="w-full h-full object-contain p-0.5" />
+                <img src={RITEIT_LOGO} alt="RiteIt Logo" className="w-full h-full object-contain p-0.5" />
               </div>
               <div>
                 <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Mi Primer Documento en RiteIt</div>
@@ -236,7 +236,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Footer */}
       <footer className="border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-8 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between max-w-6xl mx-auto w-full gap-4">
         <div className="flex items-center space-x-2">
-          <img src="/riteit-logo.png" alt="RiteIt Logo" className="w-5 h-5 object-contain" />
+          <img src={RITEIT_LOGO} alt="RiteIt Logo" className="w-5 h-5 object-contain" />
           <span className="font-semibold text-slate-700 dark:text-slate-300">RiteIt Docs</span>
           <span>— Tu espacio de escritura libre y productivo</span>
         </div>

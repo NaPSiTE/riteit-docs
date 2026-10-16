@@ -32,9 +32,9 @@ import { documentExporter } from './utils/exporter';
 import { DocumentImporter } from './utils/importer';
 
 export const App: React.FC = () => {
-  // Support URL hash routing (#editor or #landing) and browser back/forward buttons
+  // Default view is 'editor' directly, user can still visit #landing if desired
   const [currentView, setCurrentView] = useState<'landing' | 'editor'>(() => {
-    return window.location.hash === '#editor' ? 'editor' : 'landing';
+    return window.location.hash === '#landing' ? 'landing' : 'editor';
   });
   const [docs, setDocs] = useState<DocItem[]>(() => storage.getDocs());
   const [currentDocId, setCurrentDocId] = useState<string>(() => storage.getCurrentDocId());

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Editor } from '@tiptap/react';
+import { RITEIT_LOGO } from '../assets/logo';
 
 interface HeaderProps {
   title: string;
@@ -139,7 +140,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm flex-shrink-0 border border-slate-200/60 dark:border-slate-800 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
         >
           <img
-            src="/riteit-logo.png"
+            src={RITEIT_LOGO}
             alt="RiteIt Logo"
             className="w-full h-full object-contain p-0.5"
           />

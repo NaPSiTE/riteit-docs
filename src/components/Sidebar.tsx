@@ -4,6 +4,7 @@ import {
   FileText, Plus, Trash2, Search, Star,
   Copy, Clock, X, Upload, AlertTriangle
 } from 'lucide-react';
+import { RITEIT_LOGO } from '../assets/logo';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -91,7 +92,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <div className="w-8 h-8 rounded-lg overflow-hidden bg-white flex items-center justify-center shadow-md border border-slate-200/60 dark:border-slate-800">
-              <img src="/riteit-logo.png" alt="RiteIt Logo" className="w-full h-full object-contain p-0.5" />
+              <img src={RITEIT_LOGO} alt="RiteIt Logo" className="w-full h-full object-contain p-0.5" />
             </div>
             <div>
               <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100">Mis Documentos</h2>
