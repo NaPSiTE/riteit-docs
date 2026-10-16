@@ -10,7 +10,7 @@ function createWindow() {
     minHeight: 500,
     title: 'RiteIt Docs',
     icon: iconPath,
-    backgroundColor: '#0f172a',
+    backgroundColor: '#090d16',
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
