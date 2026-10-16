@@ -49,6 +49,17 @@ export const App: React.FC = () => {
   const [installedPlugins, setInstalledPlugins] = useState<string[]>(() => pluginsStorage.getInstalled());
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+
+  // Capture PWA native Windows desktop installation prompt
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+  }, []);
 
   // Listen to browser navigation (back/forward buttons)
   useEffect(() => {
@@ -365,6 +376,18 @@ export const App: React.FC = () => {
     documentExporter.toJson(currentDoc.title, editor.getHTML());
   };
 
+  // Handle Desktop App Installation / Download
+  const handleInstallDesktop = () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      installPrompt.userChoice.then(() => {
+        setInstallPrompt(null);
+      });
+    } else {
+      window.open('https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe', '_blank');
+    }
+  };
+
   // If on landing page, show the landing experience
   if (currentView === 'landing') {
     return (
@@ -373,6 +396,7 @@ export const App: React.FC = () => {
         theme={theme}
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         docsCount={docs.length}
+        onInstallDesktop={handleInstallDesktop}
       />
     );
   }
@@ -407,6 +431,7 @@ export const App: React.FC = () => {
             onGoHome={navigateBack}
             onGoLanding={() => navigateTo('landing')}
             onOpenAI={() => setIsAIOpen(true)}
+            onInstallDesktop={handleInstallDesktop}
           />
           <Toolbar editor={editor} onOpenAI={() => setIsAIOpen(true)} />
         </div>

@@ -35,6 +35,7 @@ interface HeaderProps {
   onGoHome?: () => void;
   onGoLanding?: () => void;
   onOpenAI?: () => void;
+  onInstallDesktop?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -61,7 +62,8 @@ export const Header: React.FC<HeaderProps> = ({
   characterCount,
   onGoHome,
   onGoLanding,
-  onOpenAI
+  onOpenAI,
+  onInstallDesktop
 }) => {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const menuContainerRef = useRef<HTMLDivElement>(null);
@@ -76,6 +78,10 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const handleInstallPWA = () => {
+    if (onInstallDesktop) {
+      onInstallDesktop();
+      return;
+    }
     // Descarga directa del instalador / ejecutable .exe desde GitHub Releases oficial
     const downloadUrl = 'https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe';
     const a = document.createElement('a');

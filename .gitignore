@@ -25,4 +25,5 @@ dist-ssr
 *.exe
 public/*.exe
 dist-exe/
+dist-app/
 release/

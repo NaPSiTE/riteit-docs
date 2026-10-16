@@ -11,6 +11,7 @@ interface LandingPageProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   docsCount: number;
+  onInstallDesktop?: () => void;
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({
@@ -18,6 +19,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   theme,
   onToggleTheme,
   docsCount,
+  onInstallDesktop,
 }) => {
   return (
     <div className="min-h-screen bg-[#eceef2] dark:bg-[#090d16] text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
@@ -47,14 +49,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
           </button>
 
-          <a
-            href="/RiteIt-Docs.exe"
-            download="RiteIt-Docs.exe"
-            className="hidden sm:flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-xs transition-all active:scale-95"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Descargar .EXE</span>
-          </a>
+          {onInstallDesktop ? (
+            <button
+              onClick={onInstallDesktop}
+              className="hidden sm:flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-xs transition-all active:scale-95"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Instalar / Descargar App</span>
+            </button>
+          ) : (
+            <a
+              href="https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe"
+              download="RiteIt-Docs.exe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-xs transition-all active:scale-95"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Descargar .EXE</span>
+            </a>
+          )}
 
           <button
             onClick={onEnterEditor}
@@ -99,16 +113,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
 
-          <a
-            href="https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe"
-            download="RiteIt-Docs.exe"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-sm transition-all active:scale-95"
-          >
-            <HardDriveDownload className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <span>Descargar versión Windows (.EXE)</span>
-          </a>
+          {onInstallDesktop ? (
+            <button
+              onClick={onInstallDesktop}
+              className="w-full sm:w-auto flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-sm transition-all active:scale-95"
+            >
+              <HardDriveDownload className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span>Instalar / Descargar para Windows</span>
+            </button>
+          ) : (
+            <a
+              href="https://github.com/NaPSiTE/riteit-docs/releases/download/v1.0.0/RiteIt-Docs.exe"
+              download="RiteIt-Docs.exe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-sm transition-all active:scale-95"
+            >
+              <HardDriveDownload className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span>Descargar versión Windows (.EXE)</span>
+            </a>
+          )}
         </div>
 
         {/* Editor Interactive Live Mockup Card */}
